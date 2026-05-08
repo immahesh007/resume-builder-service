@@ -1,0 +1,105 @@
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[
+  top=0.6in, bottom=0.6in,
+  left=0.75in, right=0.75in
+]{geometry}
+\usepackage{fontspec}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{parskip}
+
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+
+\definecolor{headingcolor}{RGB}{30, 64, 175}
+\definecolor{rulecolor}{RGB}{203, 213, 225}
+\definecolor{mutedcolor}{RGB}{100, 116, 139}
+
+\titleformat{\section}
+  {\large\bfseries\color{headingcolor}}
+  {}{0em}{}
+  [\color{rulecolor}\titlerule]
+\titlespacing{\section}{0pt}{8pt}{4pt}
+
+\hypersetup{colorlinks=true, urlcolor=headingcolor, hidelinks}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=1pt, parsep=0pt, topsep=2pt}
+
+\pagenumbering{gobble}
+
+\begin{document}
+
+%% Header
+\begin{center}
+  {\LARGE\bfseries (( basics.name | latex_escape ))} \\[4pt]
+  \color{mutedcolor}
+  (% if basics.email %)
+    \href{mailto:(( basics.email ))}{(( basics.email | latex_escape ))}
+  (% endif %)
+  (% if basics.phone %)
+    \quad\textbar\quad (( basics.phone | latex_escape ))
+  (% endif %)
+  (% if basics.linkedin %)
+    \quad\textbar\quad \href{(( basics.linkedin ))}{(( basics.linkedin | latex_escape ))}
+  (% endif %)
+\end{center}
+
+\vspace{4pt}
+
+(% if basics.summary %)
+\section{Summary}
+(( basics.summary | latex_escape ))
+\vspace{4pt}
+(% endif %)
+
+(% if experience %)
+\section{Experience}
+(% for job in experience %)
+\noindent
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{(( job.title | latex_escape ))} \textit{at (( job.company | latex_escape ))}
+  & \textcolor{mutedcolor}{\small (( job.duration | latex_escape ))}
+\end{tabularx}
+(% if job.description %)
+\noindent\small (( job.description | latex_escape ))
+(% endif %)
+\vspace{4pt}
+(% endfor %)
+(% endif %)
+
+(% if education %)
+\section{Education}
+(% for edu in education %)
+\noindent
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{(( edu.degree | latex_escape ))} --- (( edu.institution | latex_escape ))
+  & \textcolor{mutedcolor}{\small (( edu.year | latex_escape ))}
+\end{tabularx}
+\vspace{4pt}
+(% endfor %)
+(% endif %)
+
+(% set non_empty_skills = skills | select | list %)
+(% if non_empty_skills %)
+\section{Skills}
+\noindent (( non_empty_skills | map('latex_escape') | join(' \textbar{} ') ))
+\vspace{4pt}
+(% endif %)
+
+(% set non_empty_certs = certifications | select | list %)
+(% if non_empty_certs %)
+\section{Certifications}
+\begin{itemize}
+(% for cert in non_empty_certs %)
+  \item (( cert | latex_escape ))
+(% endfor %)
+\end{itemize}
+\vspace{4pt}
+(% endif %)
+
+\end{document}
